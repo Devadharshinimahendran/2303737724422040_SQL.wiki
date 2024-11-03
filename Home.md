@@ -336,7 +336,7 @@ insert into Branch values(1,'Salem','17,AST COMPLEX'),(2,'Namakkal','7,Nehru str
 
 <img width="960" alt="{952AFEF7-415E-4D4F-A46C-F821A955AA75}" src="https://github.com/user-attachments/assets/683229f1-0296-4f35-8709-6c6fa84e3984">
 
-68)
+60)
 create table employee(
 emp_id int ,
 ename varchar(20),
@@ -356,55 +356,50 @@ insert into employee values(8,'Rithani','Professor',92000,3);
 insert into employee values(9,'Shree','Manager',57000,2);
 insert into employee values(10,'Swetha','CEO',95000,3);
 
-![Screenshot 2024-11-03 191705](https://github.com/user-attachments/assets/2b69520d-5138-46c8-ad88-7eb6a0136a44)
+<img width="960" alt="{977683BC-9A32-4347-BB96-740F83D0E1A8}" src="https://github.com/user-attachments/assets/7f3f841b-ff36-4998-8c17-99e1143462a0">*INDEX*
 
-*INDEX*
-
-69)
+61)
 create index name_index on employee(ename);
 creating index
 
-70)
+62)
 alter table 
 drop index name_index;
 
 *ON DELETE*
 
-71)
+63)
 delete from Branch where branch_id=2;
 
-![Screenshot 2024-11-03 195038](https://github.com/user-attachments/assets/cfc9f130-7fc8-4808-9ad4-4607dfdde47e)
-
-
-![Screenshot 2024-11-03 195110](https://github.com/user-attachments/assets/9e086bc1-0705-4adc-890e-ee3816a3bfb2)
+<img width="960" alt="{7E6B5B75-9043-4FEE-B7D3-8EB50E4CEF4A}" src="https://github.com/user-attachments/assets/957f6921-4f21-4b94-9c22-b0ef341041d4">
 
 
 *JOINS*
-72)
+64)
 SELECT employee.emp_id,employee.ename,employee.job,branch.br_name from employee join Branch
 on employee.branch_id=branch.branch_id;
 
 ![Screenshot 2024-11-03 200321](https://github.com/user-attachments/assets/8672296f-76e3-41a3-a5e3-0e3808f141a8)
 
-73)
+65)
 SELECT employee.emp_id,employee.ename,employee.job,branch.br_name from employee inner join Branch
 on employee.branch_id=branch.branch_id order by employee.emp_id;
 
 ![Screenshot 2024-11-03 200918](https://github.com/user-attachments/assets/5862bd82-0d9a-4ed3-a688-87a8ffa0067e)
 
-74)
+66)
 SELECT employee.emp_id,employee.ename,employee.job,branch.br_name from employee left join Branch
 on employee.branch_id=branch.branch_id order by employee.emp_id;
 
 ![Screenshot 2024-11-03 201222](https://github.com/user-attachments/assets/826d3ab9-0e34-4346-b0ac-db7e8a268c27)
 
-75)
+67)
 SELECT employee.emp_id,employee.ename,employee.job,branch.br_name from employee cross join Branch
 on employee.branch_id=branch.branch_id order by employee.emp_id;
 
 ![Screenshot 2024-11-03 201638](https://github.com/user-attachments/assets/8e0dd422-6a82-49f9-8b75-019337719d9e)
 
-76)
+68)
 select b.br_name,count(e.emp_id)
 from branch as b join employee as e
 on b.branch_id =e.branch_id 
@@ -415,31 +410,31 @@ group by e.branch_id;
 
 *SubQueries,exists,Any,All*
 
-77)
+69)
 select * from employee
 where branch_id=(select branch_id from branch where br_name='Salem');
 
 ![Screenshot 2024-11-03 203644](https://github.com/user-attachments/assets/d0058385-4ab9-459a-ab5b-d8ee094b76a4)
 
-78)
+70)
 select * from employee
 where salary=(select min(salary) from employee);
 
 ![Screenshot 2024-11-03 203825](https://github.com/user-attachments/assets/7debd07e-09c7-4d27-9964-1de40794997e)
 
-79)
+71)
 select branch_id,br_name from branch
 where exists (select * from employee where job = "Manager" and branch.branch_id=employee.branch_id);
 
 
 ![Screenshot 2024-11-03 204455](https://github.com/user-attachments/assets/f8a0fd5c-5d4f-4850-aa41-4861f55af703)
 
-80)
+72)
 select * from branch 
 where branch_id= any(
 select branch_id from employee  where salary >60000);
 
-81)
+73)
 select * from employee
 where branch_id<>all(
 select * from branch 
@@ -447,7 +442,7 @@ where br_name="salem");
 
 *VIEWS*
 
-82)
+74)
 CREATE VIEW emp_br as 
 SELECT employee.emp_id,employee.ename,employee.job,branch.br_name from employee join Branch
 on employee.branch_id=branch.branch_id;
@@ -455,14 +450,14 @@ select * from emp_br;
 
 ![Screenshot 2024-11-03 205731](https://github.com/user-attachments/assets/b6cd46d6-ea1b-4712-a67e-f716d2038338)
 
-83)
+75)
 select * from emp_br
-where job ="Manager";
+where job ="manager";
 
 ![Screenshot 2024-11-03 205838](https://github.com/user-attachments/assets/8ab1807a-d995-4fbf-ad90-404c3c2e06d5)
 
 
-84)
+76)
 drop view emp_br;
 
 
