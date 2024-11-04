@@ -378,14 +378,14 @@ delete from Branch where branch_id=2;
 64)
 SELECT employee.emp_id,employee.ename,employee.job,branch.br_name from employee join Branch
 on employee.branch_id=branch.branch_id;
+<img width="960" alt="{3FC9BD27-2185-4CD3-9BDC-C3673085343F}" src="https://github.com/user-attachments/assets/acd097b5-d385-4ff0-a1ed-a469aed28aa6">
 
-![Screenshot 2024-11-03 200321](https://github.com/user-attachments/assets/8672296f-76e3-41a3-a5e3-0e3808f141a8)
 
 65)
 SELECT employee.emp_id,employee.ename,employee.job,branch.br_name from employee inner join Branch
 on employee.branch_id=branch.branch_id order by employee.emp_id;
 
-![Screenshot 2024-11-03 200918](https://github.com/user-attachments/assets/5862bd82-0d9a-4ed3-a688-87a8ffa0067e)
+<img width="960" alt="{E018BAB3-5963-4769-9761-CCA5D1CB4F12}" src="https://github.com/user-attachments/assets/b27899b7-2e77-4bef-b1b0-169eb4a0ec01">
 
 66)
 SELECT employee.emp_id,employee.ename,employee.job,branch.br_name from employee left join Branch
@@ -397,7 +397,7 @@ on employee.branch_id=branch.branch_id order by employee.emp_id;
 SELECT employee.emp_id,employee.ename,employee.job,branch.br_name from employee cross join Branch
 on employee.branch_id=branch.branch_id order by employee.emp_id;
 
-![Screenshot 2024-11-03 201638](https://github.com/user-attachments/assets/8e0dd422-6a82-49f9-8b75-019337719d9e)
+<img width="960" alt="{B7CF5B55-143D-4CDA-B862-9BF275CDDFA5}" src="https://github.com/user-attachments/assets/82903a3a-c260-49d2-91d9-a89010df58c2">
 
 68)
 select b.br_name,count(e.emp_id)
@@ -405,8 +405,7 @@ from branch as b join employee as e
 on b.branch_id =e.branch_id 
 group by e.branch_id;
 
-![Screenshot 2024-11-03 202026](https://github.com/user-attachments/assets/17f597e7-e45b-451c-b2e9-7a9597816560)
-
+<img width="960" alt="{F544FC5F-F587-4172-86DD-B0FC90C90F51}" src="https://github.com/user-attachments/assets/6acdc9fb-ac69-4815-a721-90937a4904fc">
 
 *SubQueries,exists,Any,All*
 
@@ -414,20 +413,18 @@ group by e.branch_id;
 select * from employee
 where branch_id=(select branch_id from branch where br_name='Salem');
 
-![Screenshot 2024-11-03 203644](https://github.com/user-attachments/assets/d0058385-4ab9-459a-ab5b-d8ee094b76a4)
 
 70)
 select * from employee
 where salary=(select min(salary) from employee);
-
-![Screenshot 2024-11-03 203825](https://github.com/user-attachments/assets/7debd07e-09c7-4d27-9964-1de40794997e)
+<img width="960" alt="{67E94128-2C55-4216-BB54-263644975912}" src="https://github.com/user-attachments/assets/dc75cb7a-b5fd-4e2b-a336-3cceaae067b0">
 
 71)
 select branch_id,br_name from branch
 where exists (select * from employee where job = "Manager" and branch.branch_id=employee.branch_id);
 
 
-![Screenshot 2024-11-03 204455](https://github.com/user-attachments/assets/f8a0fd5c-5d4f-4850-aa41-4861f55af703)
+<img width="960" alt="{F1F53DDF-A501-4B02-B758-DCABBF53CA82}" src="https://github.com/user-attachments/assets/242463d7-d1e6-4334-a2fc-ccddc23f6302">
 
 72)
 select * from branch 
@@ -448,14 +445,12 @@ SELECT employee.emp_id,employee.ename,employee.job,branch.br_name from employee 
 on employee.branch_id=branch.branch_id;
 select * from emp_br;
 
-![Screenshot 2024-11-03 205731](https://github.com/user-attachments/assets/b6cd46d6-ea1b-4712-a67e-f716d2038338)
-
+<img width="960" alt="{644DB6AC-099B-463C-B07B-8A8171BFD6C8}" src="https://github.com/user-attachments/assets/1d66717a-cfb9-4e8f-bc8c-93d53f113bc3">
 75)
 select * from emp_br
 where job ="manager";
 
-![Screenshot 2024-11-03 205838](https://github.com/user-attachments/assets/8ab1807a-d995-4fbf-ad90-404c3c2e06d5)
-
+<img width="960" alt="{5C4232E2-EEF6-45FA-96DE-00502F720244}" src="https://github.com/user-attachments/assets/3edb4919-1b58-4809-b281-482e5d476055">
 
 76)
 drop view emp_br;
